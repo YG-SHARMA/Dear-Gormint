@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f1e9">
+    <title>Dear Gormint — Ride report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Dear Gormint home">
+          <span class="brand-mark">dg</span>
+          <span class="brand-name">Dear<span>Gormint</span></span>
+        </a>
+
+        <div class="sidebar-label">YOUR DASHBOARD</div>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">01</span>
+            Overview
+          </button>
+          <button class="nav-link" type="button" data-view="history">
+            <span class="nav-icon" aria-hidden="true">02</span>
+            Ride history
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">!</span>
+          <p>Mount your phone before moving. Please only use it when stopped.</p>
+          <p>Device location is requested only when you start a ride.</p>
+          <p>Impact counting needs a device motion sensor; unsupported browsers will not guess bumps.</p>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="online-dot"></span>
+          <span>Local ride data</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Dear Gormint</span><span class="slash">/</span><strong id="breadcrumb-view">Overview</strong></div>
+          <div class="location-pill"><span class="location-dot"></span><span id="location-label">DEVICE LOCATION OFF</span></div>
+        </header>
+
+        <section class="view-panel" id="overview-view">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR ROADS, YOUR RECEIPT</p>
+              <h1>The bump bill<span class="period">.</span></h1>
+              <p class="page-subtitle">A little accounting for the roads that keep you bouncing.</p>
+            </div>
+            <div class="date-stamp"><span class="date-icon" aria-hidden="true">↗</span> MADE FOR THE RIDE</div>
+          </div>
+
+          <section class="hero-card" aria-labelledby="ride-card-title">
+            <div class="hero-decoration hero-decoration-one"></div>
+            <div class="hero-decoration hero-decoration-two"></div>
+            <div class="hero-copy">
+              <div class="hero-status"><span class="hero-status-dot" id="recording-dot"></span><span id="ride-state">READY WHEN YOU ARE</span></div>
+              <h2 id="ride-card-title">Your roads.<br>My lower back says thanks.</h2>
+              <p id="ride-description">Start a ride to keep a live tally of every little jhatka.</p>
+              <button class="ride-button" id="ride-toggle" type="button">
+                <span class="button-symbol" id="ride-button-symbol" aria-hidden="true">+</span>
+                <span id="ride-button-label">Start a ride</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="hero-receipt">
+              <span class="receipt-label" id="receipt-caption">YOUR ALL-TIME BUMP BILL</span>
+              <strong class="receipt-total" id="receipt-total">₹0</strong>
+              <div class="receipt-rule"></div>
+              <div class="receipt-meta"><span id="receipt-rides">0 rides</span><span class="receipt-separator">·</span><span id="receipt-events">0 jhatkas</span></div>
+              <div class="receipt-foot"><span>ESTIMATED PROTEST VALUE</span><span class="receipt-star" aria-hidden="true">✳</span></div>
+            </div>
+          </section>
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE BIG PICTURE</p>
+              <h2>Your riding ledger</h2>
+            </div>
+            <button class="text-link" type="button" data-view="history">See all rides <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-heading"><span class="stat-icon stat-icon-rupee" aria-hidden="true">₹</span><span>ALL-TIME TOTAL</span></div>
+              <strong id="stat-total">₹0</strong>
+              <span class="stat-caption">Your roads have some explaining to do.</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span class="stat-icon stat-icon-rides" aria-hidden="true">↗</span><span>RIDES RECORDED</span></div>
+              <strong id="stat-rides">0</strong>
+              <span class="stat-caption">Every trip leaves a little paper trail.</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span class="stat-icon stat-icon-bumps" aria-hidden="true">〰</span><span>JHATKAS COUNTED</span></div>
+              <strong id="stat-events">0</strong>
+              <span class="stat-caption">The bumps that made the books.</span>
+            </article>
+          </div>
+
+          <div class="live-grid">
+            <section class="live-card">
+              <div class="card-heading">
+                <div><p class="eyebrow">IN THE MOMENT</p><h2>Live ride</h2></div>
+                <span class="live-badge" id="live-badge"><span></span> STANDING BY</span>
+              </div>
+              <div class="live-metrics">
+                <div class="live-metric"><span>TIME ON ROAD</span><strong id="live-time">00:00</strong></div>
+                <div class="live-metric"><span>DISTANCE</span><strong id="live-distance">0 m</strong></div>
+                <div class="live-metric"><span>JHATKAS</span><strong id="live-events">0</strong></div>
+              </div>
+              <div class="live-foot"><span class="sensor-pulse"></span><span id="sensor-status">Demo motion recording is ready</span><span class="sample-rate" id="sample-rate">0 Hz</span></div>
+            </section>
+
+            <aside class="quote-card">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote>The bike's fine.<br>Thanks for asking.</blockquote>
+              <span class="quote-credit">— EVERY RIDE, PROBABLY</span>
+              <div class="quote-scribble" aria-hidden="true">〰</div>
+            </aside>
+          </div>
+
+          <section class="recent-section">
+            <div class="section-heading compact-heading">
+              <div><p class="eyebrow">FRESH OFF THE ROAD</p><h2>Recent rides</h2></div>
+              <button class="text-link" type="button" data-view="history">Full history <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="ride-list" id="recent-rides"></div>
+          </section>
+          <footer class="page-footer">Built for Bengaluru. Powered by bumps. <span>·</span> Your data stays on this device.</footer>
+        </section>
+
+        <section class="view-panel hidden" id="history-view">
+          <div class="page-heading history-heading">
+            <div>
+              <p class="eyebrow">THE WHOLE PAPER TRAIL</p>
+              <h1>Ride history<span class="period">.</span></h1>
+              <p class="page-subtitle">Every ride, every bump, every very reasonable complaint.</p>
+            </div>
+            <div class="history-total-card"><span>ALL-TIME BUMP BILL</span><strong id="history-total">₹0</strong><small id="history-summary">0 rides · 0 jhatkas</small></div>
+          </div>
+          <div class="history-toolbar"><span>YOUR RIDES</span><span id="history-count">0 RECORDS</span></div>
+          <div class="ride-list history-list" id="all-rides"></div>
+          <footer class="page-footer">Built for Bengaluru. Powered by bumps. <span>·</span> Your data stays on this device.</footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="ride-dialog" id="ride-dialog">
+      <div class="dialog-top">
+        <div><p class="eyebrow">RIDE REPORT</p><h2 id="dialog-title">Ride details</h2></div>
+        <button class="icon-button" type="button" id="dialog-close" aria-label="Close ride details">×</button>
+      </div>
+      <div class="dialog-total"><span>ESTIMATED PROTEST VALUE</span><strong id="dialog-total">₹0</strong></div>
+      <div class="dialog-metrics" id="dialog-metrics"></div>
+      <div class="dialog-events" id="dialog-events"></div>
+      <div class="dialog-actions"><button class="delete-button" type="button" id="dialog-delete">Delete ride</button><button class="close-button" type="button" id="dialog-close-footer">Done</button></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
