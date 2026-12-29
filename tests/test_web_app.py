@@ -2,6 +2,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from app import create_app
 from deargormint.session import RideSessionController
@@ -19,6 +20,17 @@ class WebAppTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp_directory.cleanup()
+
+    def test_data_directory_can_be_configured_for_deployment(self):
+        configured_directory = Path(self.temp_directory.name) / "persistent-data"
+
+        with patch.dict(
+            "os.environ", {"DEARGORMINT_DATA_DIR": str(configured_directory)}
+        ):
+            store = RideStore()
+
+        self.assertEqual(store.root, configured_directory)
+        self.assertTrue(configured_directory.is_dir())
 
     def test_home_serves_the_web_dashboard(self):
         response = self.client.get("/")

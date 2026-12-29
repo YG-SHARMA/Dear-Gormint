@@ -26,8 +26,14 @@ def _datetime(value: str) -> datetime:
 class RideStore:
     def __init__(self, root: Path | None = None) -> None:
         if root is None:
-            root = Path(os.getenv("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
-            root = root / "DearGormint"
+            configured_root = os.getenv("DEARGORMINT_DATA_DIR")
+            if configured_root:
+                root = Path(configured_root)
+            else:
+                root = Path(
+                    os.getenv("LOCALAPPDATA", Path.home() / "AppData" / "Local")
+                )
+                root = root / "DearGormint"
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.rides: list[RideSummary] = []
